@@ -20,6 +20,9 @@
 # production
 /build
 
+# local visit log
+/.data/
+
 # misc
 .DS_Store
 *.pem

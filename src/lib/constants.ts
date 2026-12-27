@@ -253,6 +253,41 @@ export const dashboardInfoItems = [
   "Dernières alertes",
 ] as const;
 
+export const fieldPhotos = [
+  {
+    src: "/terrain/equipe.webp",
+    alt: "Quatre personnes devant les cornadis d'un élevage de vaches Holstein",
+    caption: "Avec l'équipe d'un élevage laitier, devant les vaches Holstein.",
+    className: "sm:col-span-2 lg:col-span-1 lg:row-span-2",
+    frame: "aspect-[4/5] sm:aspect-[3/2] lg:aspect-auto lg:min-h-[34rem] lg:flex-1",
+    position: "object-[50%_30%]",
+  },
+  {
+    src: "/terrain/boucle.webp",
+    alt: "Oreille d'une vache portant une boucle jaune et une pastille avec QR code",
+    caption: "La pastille à QR code, posée à côté de la boucle d'identification.",
+    className: "sm:col-span-2 lg:col-span-2",
+    frame: "aspect-[4/3] sm:aspect-[2/1]",
+    position: "object-[50%_55%]",
+  },
+  {
+    src: "/terrain/troupeau.webp",
+    alt: "Vaches Holstein dans un enclos couvert",
+    caption: "Le troupeau dans son enclos.",
+    className: "",
+    frame: "aspect-[4/3]",
+    position: "object-[50%_70%]",
+  },
+  {
+    src: "/terrain/veau.webp",
+    alt: "Veau couché sur la paille dans sa niche",
+    caption: "Un veau dans sa niche individuelle.",
+    className: "",
+    frame: "aspect-[4/3]",
+    position: "object-bottom",
+  },
+] as const;
+
 export const moroccoLivestock = [
   {
     icon: "Beef" as const,

@@ -1,4 +1,5 @@
 import { JsonLdScript } from "@/components/seo/json-ld-script";
+import { VisitTracker } from "@/components/shared/visit-tracker";
 import { getRootMetadata } from "@/lib/seo/metadata";
 import { organizationJsonLd } from "@/lib/seo/json-ld";
 import type { Viewport } from "next";
@@ -38,6 +39,7 @@ export default function RootLayout({
       <body className="flex min-h-full flex-col">
         <JsonLdScript data={organizationJsonLd()} />
         {children}
+        <VisitTracker />
       </body>
     </html>
   );

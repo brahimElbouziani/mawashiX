@@ -13,6 +13,9 @@
   --color-brand-amber: var(--brand-amber);
   --color-brand-teal: var(--brand-teal);
   --color-brand-earth: var(--brand-earth);
+  --color-brand-forest: var(--brand-forest);
+  --color-brand-tag: var(--brand-tag);
+  --color-brand-sand: var(--brand-sand);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-heading);
@@ -70,6 +73,10 @@
   --brand-amber: oklch(0.68 0.14 65);
   --brand-teal: oklch(0.52 0.11 195);
   --brand-earth: oklch(0.55 0.08 55);
+  /* Deep section green, ear-tag yellow, dry-pasture sand */
+  --brand-forest: oklch(0.29 0.065 158);
+  --brand-tag: oklch(0.87 0.16 95);
+  --brand-sand: oklch(0.955 0.02 88);
   --background: oklch(0.995 0.003 155);
   --foreground: oklch(0.18 0.02 155);
   --card: oklch(1 0 0);
@@ -81,7 +88,7 @@
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
+  --muted-foreground: oklch(0.46 0.015 155);
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);

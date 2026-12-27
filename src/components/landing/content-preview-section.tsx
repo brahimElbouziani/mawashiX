@@ -16,7 +16,6 @@ export function ContentPreviewSection() {
       <Container>
         <ScrollReveal>
           <SectionHeader
-            badge="Ressources"
             title="Blog et actualités MawashiX"
             description="Conseils pour les éleveurs, guides pratiques et dernières nouvelles de la plateforme."
           />

@@ -10,7 +10,6 @@ const appScreens = [
     alt: "MawashiX — vache en bonne santé, score 92/100",
     width: 576,
     height: 1086,
-    glow: "bg-brand-green/20",
     label: "Sain",
     labelClass: "border-brand-green/25 bg-brand-green/10 text-brand-green",
     rotate: "sm:-rotate-3",
@@ -22,7 +21,6 @@ const appScreens = [
     alt: "MawashiX — alerte détectée, température et activité anormales",
     width: 616,
     height: 1086,
-    glow: "bg-red-500/15",
     label: "Alerte",
     labelClass: "border-red-500/25 bg-red-500/10 text-red-600",
     rotate: "sm:rotate-3",
@@ -35,7 +33,7 @@ export function MobileAlertMockup() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <div className="relative mx-auto w-full max-w-[min(100%,340px)] overflow-x-clip py-2 sm:max-w-xl sm:py-4 lg:max-w-2xl">
+    <div className="relative mx-auto w-full max-w-[min(100%,340px)] py-2 sm:max-w-xl sm:py-4 lg:max-w-2xl">
       <div className="flex items-end justify-center gap-0 max-sm:-space-x-10 min-[360px]:max-sm:-space-x-12 min-[430px]:max-sm:-space-x-14 sm:gap-4 lg:gap-6">
         {appScreens.map((screen, i) => (
           <motion.div
@@ -65,12 +63,6 @@ export function MobileAlertMockup() {
                 ease: "easeInOut",
               }}
             >
-              <div
-                className={cn(
-                  "pointer-events-none absolute -inset-3 -z-10 rounded-[1.75rem] blur-xl sm:-inset-6 sm:blur-2xl",
-                  screen.glow
-                )}
-              />
               <Image
                 src={screen.src}
                 alt={screen.alt}
@@ -93,7 +85,6 @@ export function MobileAlertMockup() {
         ))}
       </div>
 
-      <div className="pointer-events-none absolute top-1/2 left-1/2 -z-20 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-green/8 blur-3xl min-[430px]:h-48 min-[430px]:w-48 sm:h-64 sm:w-64" />
     </div>
   );
 }

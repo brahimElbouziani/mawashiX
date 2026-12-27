@@ -21,7 +21,7 @@ export function organizationJsonLd() {
     contactPoint: {
       "@type": "ContactPoint",
       email: siteConfig.contact.email,
-      telephone: siteConfig.contact.phone,
+      telephone: siteConfig.contact.phoneE164,
       contactType: "customer service",
       areaServed: {
         "@type": "Country",
