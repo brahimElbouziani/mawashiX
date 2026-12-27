@@ -26,7 +26,9 @@ export const siteConfig = {
   country: "MA",
   contact: {
     email: "contact@mawashix.com",
-    phone: "+212 5XX XX XX XX",
+    phone: "06 66 50 74 74",
+    /** International format for tel:, WhatsApp and structured data */
+    phoneE164: "+212666507474",
     address: "Maroc",
   },
   social: {

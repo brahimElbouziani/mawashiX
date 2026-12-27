@@ -1,49 +1,61 @@
-"use client";
-
+import { DemoRequestForm } from "@/components/landing/demo-request-form";
 import { Container } from "@/components/shared/container";
-import { ScrollReveal } from "@/components/shared/scroll-reveal";
-import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
-import { ArrowRight } from "lucide-react";
-import Link from "next/link";
+import { defaultWhatsappMessage, mailHref, telHref, whatsappHref } from "@/lib/contact";
+import { Mail, MessageCircle, Phone } from "lucide-react";
+
+const { contact } = siteConfig;
+
+const channels = [
+  { icon: Phone, label: "Téléphone", value: contact.phone, href: telHref },
+  {
+    icon: MessageCircle,
+    label: "WhatsApp",
+    value: contact.phone,
+    href: whatsappHref(defaultWhatsappMessage),
+  },
+  { icon: Mail, label: "E-mail", value: contact.email, href: mailHref },
+];
 
 export function CTASection() {
   return (
-    <section id="contact" className="py-16 sm:py-24 lg:py-32">
+    <section id="contact" className="bg-brand-forest py-16 text-white sm:py-20 lg:py-24">
       <Container>
-        <ScrollReveal>
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-green via-brand-green to-brand-teal px-6 py-14 text-center text-white sm:px-14 lg:py-20">
-            <div className="pointer-events-none absolute inset-0">
-              <div className="absolute -top-24 -right-24 size-72 rounded-full bg-white/10 blur-3xl" />
-              <div className="absolute -bottom-24 -left-24 size-72 rounded-full bg-brand-blue/20 blur-3xl" />
-            </div>
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+          <div>
+            <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+              Commencez à connecter votre troupeau
+            </h2>
+            <p className="mt-4 max-w-md text-base leading-relaxed text-white/80 sm:text-lg">
+              Testez MawashiX sur un petit groupe d&apos;animaux et découvrez comment les
+              données peuvent aider votre élevage.
+            </p>
 
-            <div className="relative mx-auto max-w-2xl">
-              <h2 className="font-heading text-2xl font-bold sm:text-3xl lg:text-4xl">
-                Commencez à connecter votre troupeau
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-white/85 sm:text-lg">
-                Testez MawashiX sur un petit groupe d&apos;animaux et découvrez comment
-                les données peuvent aider votre élevage.
-              </p>
-
-              <div className="mt-8 flex justify-center">
-                <Button
-                  size="lg"
-                  className="h-12 bg-white px-8 text-base text-brand-green hover:bg-white/90"
-                  render={<Link href="#contact" />}
-                >
-                  Demander une démo
-                  <ArrowRight data-icon="inline-end" />
-                </Button>
-              </div>
-
-              <p className="mt-6 text-sm text-white/60">
-                {siteConfig.contact.email} · {siteConfig.contact.address}
-              </p>
-            </div>
+            <ul className="mt-8 max-w-md divide-y divide-white/15 border-y border-white/15">
+              {channels.map(({ icon: Icon, label, value, href }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    {...(href.startsWith("https")
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                    className="group flex items-center gap-4 py-4 outline-none focus-visible:ring-3 focus-visible:ring-brand-tag"
+                  >
+                    <Icon className="size-5 shrink-0 text-brand-tag" aria-hidden />
+                    <span>
+                      <span className="block text-sm text-white/70">{label}</span>
+                      <span className="block text-lg font-semibold underline-offset-4 group-hover:underline">
+                        {value}
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
-        </ScrollReveal>
+
+          <DemoRequestForm />
+        </div>
       </Container>
     </section>
   );

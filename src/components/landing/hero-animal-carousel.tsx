@@ -134,7 +134,7 @@ function AnimalSlideContent({
     >
       <div
         className={cn(
-          "relative bg-muted/10",
+          "relative",
           isHeightFit ? "h-full w-auto max-w-full" : "h-auto w-full max-h-full"
         )}
         style={{
@@ -150,7 +150,7 @@ function AnimalSlideContent({
           fill
           priority={priority}
           className="object-contain drop-shadow-[0_12px_28px_rgba(0,0,0,0.1)]"
-          sizes="(max-width: 640px) 280px, 320px"
+          sizes="(max-width: 640px) 280px, 340px"
           draggable={false}
         />
         <SignalRings sensor={animal.sensor} />
@@ -338,17 +338,17 @@ export function HeroAnimalCarousel() {
   const current = animals[active];
 
   return (
-    <div className="relative mx-auto w-full max-w-[min(100%,380px)] sm:max-w-[400px]">
+    <div className="relative mx-auto w-full max-w-[34rem] rounded-3xl bg-brand-sand px-4 pt-6 pb-5 sm:px-6">
       <motion.div
-        className="relative z-10 px-4 min-[400px]:px-6 sm:px-12"
-        initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+        className="relative z-10"
+        initial={false}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       >
         <div className="relative">
           <div
             ref={viewportRef}
-            className="relative mx-auto aspect-square w-[min(86vw,280px)] overflow-hidden min-[400px]:w-[min(82vw,280px)] sm:w-[min(68vw,300px)]"
+            className="relative mx-auto aspect-square w-full max-w-[280px] overflow-hidden sm:max-w-[340px]"
             role="region"
             aria-roledescription="carousel"
             aria-label="Animaux surveillés — glissez pour changer"
@@ -396,7 +396,7 @@ export function HeroAnimalCarousel() {
                 exit={reduceMotion ? undefined : { opacity: 0, y: -4 }}
                 transition={{ duration: 0.35, ease: SLIDE_EASE }}
               >
-                <Badge className="border-brand-green/20 bg-white/90 text-[10px] text-brand-green shadow-sm backdrop-blur-sm sm:text-xs">
+                <Badge className="border-brand-green/20 bg-white/90 text-xs text-brand-green">
                   {current.label}
                 </Badge>
               </motion.div>
@@ -417,45 +417,32 @@ export function HeroAnimalCarousel() {
               </motion.div>
             )}
           </AnimatePresence>
-
-          <AnimatePresence mode="sync" initial={false}>
-            <motion.div
-              key={`chips-float-${current.id}`}
-              className="pointer-events-none absolute inset-0 hidden md:block"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.4, ease: SLIDE_EASE }}
-            >
-              <HealthSurveillanceChips
-                chips={current.healthChips}
-                variant="float"
-                animalId={current.id}
-              />
-            </motion.div>
-          </AnimatePresence>
         </div>
       </motion.div>
 
-      <div className="mt-4 flex justify-center gap-2 px-4 min-[400px]:px-6 sm:px-12">
+      <div className="mt-2 flex justify-center">
         {animals.map((animal, index) => (
           <button
             key={animal.id}
             type="button"
             onClick={() => selectAnimal(index)}
-            className={cn(
-              "h-1.5 rounded-full transition-all duration-700 ease-out",
-              active === index
-                ? "w-6 bg-brand-green"
-                : "w-1.5 bg-brand-green/25 hover:bg-brand-green/40"
-            )}
+            className="group flex h-11 min-w-8 items-center justify-center outline-none"
             aria-label={`Afficher ${animal.label}`}
             aria-current={active === index ? "true" : undefined}
-          />
+          >
+            <span
+              className={cn(
+                "h-2 rounded-full transition-all duration-500 ease-out group-focus-visible:ring-3 group-focus-visible:ring-brand-green/40",
+                active === index
+                  ? "w-7 bg-brand-green"
+                  : "w-2 bg-brand-green/35 group-hover:bg-brand-green/60"
+              )}
+            />
+          </button>
         ))}
       </div>
 
-      <div className="mt-3 px-4 min-[400px]:px-6 sm:mx-auto sm:px-12 md:hidden">
+      <div className="mt-3">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={`chips-mobile-${current.id}`}
@@ -464,12 +451,12 @@ export function HeroAnimalCarousel() {
             exit={reduceMotion ? undefined : { opacity: 0 }}
             transition={{ duration: 0.3 }}
           >
-            <HealthSurveillanceChips chips={current.healthChips} variant="grid" />
+            <HealthSurveillanceChips chips={current.healthChips} />
           </motion.div>
         </AnimatePresence>
       </div>
 
-      <div className="mt-3 w-full px-4 min-[400px]:px-6 sm:mx-auto sm:px-12">
+      <div className="mt-3 w-full">
         <HealthSurveillancePanel chips={current.healthChips} animalId={current.id} />
       </div>
     </div>

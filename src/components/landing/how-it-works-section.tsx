@@ -1,5 +1,6 @@
 "use client";
 
+import { mobileAlertMessage } from "@/lib/constants";
 import { MobileAlertMockup } from "@/components/landing/mobile-alert-mockup";
 import { SensorFlow } from "@/components/landing/sensor-flow";
 import { Container } from "@/components/shared/container";
@@ -8,11 +9,10 @@ import { SectionHeader } from "@/components/shared/section-header";
 
 export function HowItWorksSection() {
   return (
-    <section id="how-it-works" className="overflow-x-clip bg-muted/30 py-16 sm:py-24 lg:py-32">
+    <section id="how-it-works" className="overflow-x-clip py-16 sm:py-20 lg:py-24">
       <Container>
         <ScrollReveal>
           <SectionHeader
-            badge="Comment ça marche"
             title="De l'animal à votre téléphone"
             description="Quatre étapes simples pour comprendre MawashiX."
           />
@@ -31,8 +31,12 @@ export function HowItWorksSection() {
               <p className="leading-relaxed text-muted-foreground">
                 L&apos;éleveur reçoit une alerte simple par SMS ou WhatsApp. Pas
                 besoin d&apos;ouvrir un ordinateur — vous savez tout de suite quel
-                animal poser problème.
+                animal pose problème.
               </p>
+              <blockquote className="mt-6 max-w-md rounded-2xl rounded-tl-sm bg-brand-green/10 px-5 py-4 leading-relaxed">
+                {mobileAlertMessage}
+              </blockquote>
+              <p className="text-sm text-muted-foreground">Exemple de message reçu</p>
             </div>
           </ScrollReveal>
           <ScrollReveal direction="right" delay={0.2} className="flex justify-center lg:justify-end">

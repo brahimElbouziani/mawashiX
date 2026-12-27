@@ -82,13 +82,16 @@ export function createPageMetadata({
 }
 
 export function createHomeMetadata(): Metadata {
-  return createPageMetadata({
+  const metadata = createPageMetadata({
     title: seoDefaults.defaultTitle,
     description: seoDefaults.description,
     path: "/",
     keywords: [...seoDefaults.keywords],
     imageAlt: `${siteConfig.brandName} — ${siteConfig.tagline}`,
   });
+
+  // The default title already carries the brand, so skip the "| MawashiX" template
+  return { ...metadata, title: { absolute: seoDefaults.defaultTitle } };
 }
 
 export function createContentMetadata(

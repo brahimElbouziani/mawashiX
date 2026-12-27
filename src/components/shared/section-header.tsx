@@ -1,42 +1,24 @@
-import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
 interface SectionHeaderProps {
-  badge?: string;
   title: string;
   description?: string;
-  align?: "left" | "center";
+  /** Use on dark section backgrounds */
+  inverted?: boolean;
   className?: string;
 }
 
-export function SectionHeader({
-  badge,
-  title,
-  description,
-  align = "center",
-  className,
-}: SectionHeaderProps) {
+export function SectionHeader({ title, description, inverted, className }: SectionHeaderProps) {
   return (
-    <div
-      className={cn(
-        "mb-12 max-w-2xl",
-        align === "center" && "mx-auto text-center",
-        className
-      )}
-    >
-      {badge && (
-        <Badge
-          variant="secondary"
-          className="mb-4 border border-brand-green/20 bg-brand-green/10 text-brand-green"
-        >
-          {badge}
-        </Badge>
-      )}
-      <h2 className="font-heading text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-        {title}
-      </h2>
+    <div className={cn("mb-10 max-w-3xl lg:mb-12", className)}>
+      <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">{title}</h2>
       {description && (
-        <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+        <p
+          className={cn(
+            "mt-4 max-w-2xl text-base leading-relaxed sm:text-lg",
+            inverted ? "text-white/80" : "text-muted-foreground"
+          )}
+        >
           {description}
         </p>
       )}

@@ -8,6 +8,7 @@ export type NavItem = {
 
 /** Main navbar */
 export const primaryNav: NavItem[] = [
+  { label: "Sur le terrain", href: "/#terrain" },
   { label: "Comment ça marche", href: "/#how-it-works" },
   { label: "Tableau de bord", href: "/#dashboard" },
   { label: "Animaux compatibles", href: "/#animals" },
@@ -21,12 +22,14 @@ export const productNav: NavItem[] = primaryNav.filter((item) =>
 );
 
 export const homeSectionIds = [
+  "terrain",
   "how-it-works",
   "dashboard",
   "animals",
   "why",
   "audience",
   "technology",
+  "faq",
   "contact",
 ];
 
@@ -45,6 +48,7 @@ export const contentNav: NavItem[] = [
 
 export const footerNav = {
   product: [
+    { label: "Sur le terrain", href: "/#terrain" },
     { label: "Comment ça marche", href: "/#how-it-works" },
     { label: "Tableau de bord", href: "/#dashboard" },
     { label: "Animaux compatibles", href: "/#animals" },

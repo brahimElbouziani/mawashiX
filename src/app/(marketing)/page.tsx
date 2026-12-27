@@ -3,6 +3,8 @@ import { AnimatedHero } from "@/components/landing/animated-hero";
 import { CTASection } from "@/components/landing/cta-section";
 import { DashboardPreviewSection } from "@/components/landing/dashboard-preview-section";
 import { FarmersVetsSection } from "@/components/landing/farmers-vets-section";
+import { FaqSection } from "@/components/landing/faq-section";
+import { FieldSection } from "@/components/landing/field-section";
 import { HowItWorksSection } from "@/components/landing/how-it-works-section";
 import { MoroccoFocusSection } from "@/components/landing/morocco-focus-section";
 import { TechnologySection } from "@/components/landing/technology-section";
@@ -30,12 +32,14 @@ export default function HomePage() {
         ]}
       />
       <AnimatedHero />
+      <FieldSection />
       <HowItWorksSection />
       <DashboardPreviewSection />
       <MoroccoFocusSection />
       <WhyMawashiXSection />
       <FarmersVetsSection />
       <TechnologySection />
+      <FaqSection />
       <CTASection />
     </>
   );

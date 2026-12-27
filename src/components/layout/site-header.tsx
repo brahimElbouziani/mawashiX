@@ -91,14 +91,14 @@ export function SiteHeader({ variant = "default" }: SiteHeaderProps) {
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:px-6">
-      <Container className="max-w-6xl px-0">
+    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:px-6 lg:px-8">
+      <Container className="max-w-[76rem] px-0 sm:px-0 lg:px-0">
         <div
           className={cn(
-            "flex h-14 items-center justify-between gap-3 rounded-2xl border px-3 transition-all duration-300 sm:h-[3.75rem] sm:px-4",
+            "flex h-14 items-center justify-between gap-3 rounded-2xl border transition-all duration-300 sm:h-[3.75rem]",
             showTransparent
-              ? "border-transparent bg-transparent"
-              : "border-border/50 bg-background/80 shadow-[0_8px_30px_rgba(0,0,0,0.06)] backdrop-blur-xl"
+              ? "border-transparent bg-transparent px-0"
+              : "border-border/50 bg-background/90 px-3 sm:px-4 shadow-[0_8px_30px_rgba(0,0,0,0.06)] backdrop-blur-xl"
           )}
         >
           <Logo />
@@ -143,7 +143,7 @@ export function SiteHeader({ variant = "default" }: SiteHeaderProps) {
 
           <button
             type="button"
-            className="flex size-9 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-muted/60 lg:hidden"
+            className="flex size-11 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-muted/60 lg:hidden"
             onClick={() => setIsMobileOpen(!isMobileOpen)}
             aria-expanded={isMobileOpen}
             aria-label={isMobileOpen ? "Fermer le menu" : "Ouvrir le menu"}
@@ -221,6 +221,7 @@ export function SiteHeader({ variant = "default" }: SiteHeaderProps) {
                 <div className="mt-2 border-t border-border/60 p-2">
                   <Button
                     className="h-11 w-full rounded-xl bg-brand-green text-white hover:bg-brand-green/90"
+                    onClick={() => setIsMobileOpen(false)}
                     render={<Link href={ctaLinks.demo} />}
                   >
                     Demander une démo

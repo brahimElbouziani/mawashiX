@@ -2,7 +2,8 @@ import { Container } from "@/components/shared/container";
 import { Separator } from "@/components/ui/separator";
 import { footerNav } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
-import { Mail, MapPin } from "lucide-react";
+import { telHref } from "@/lib/contact";
+import { Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 
 export function SiteFooter() {
@@ -25,7 +26,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wide">Navigation</h3>
+            <h3 className="mb-4 text-sm font-semibold ">Navigation</h3>
             <ul className="space-y-2.5">
               {footerNav.product.map((link) => (
                 <li key={link.href}>
@@ -41,8 +42,17 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wide">Contact</h3>
+            <h3 className="mb-4 text-sm font-semibold ">Contact</h3>
             <ul className="space-y-3 text-sm text-muted-foreground">
+              <li>
+                <a
+                  href={telHref}
+                  className="inline-flex items-center gap-2 transition-colors hover:text-foreground"
+                >
+                  <Phone className="size-4 shrink-0 text-brand-green" />
+                  {siteConfig.contact.phone}
+                </a>
+              </li>
               <li>
                 <a
                   href={`mailto:${siteConfig.contact.email}`}
